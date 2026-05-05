@@ -202,9 +202,8 @@ export default function Home() {
           <span className="absolute bottom-0 right-0 w-px h-8 bg-gradient-to-t from-zinc-500 to-transparent" />
 
           <p className="text-zinc-400 leading-relaxed text-sm md:text-base">
-            I am a Computer Science student with a strong focus on developing practical and performance-oriented solutions. My primary interests lie in software development and the creation of tools that enhance productivity, such as expense tracking systems and interactive web applications. I am particularly engaged in working with modern technologies, emphasizing clean and effective UI/UX design, while continuously strengthening my problem-solving abilities through mathematics and programming. My objective is to design and develop efficient, user-centric software that simplifies and optimizes everyday tasks.
+           I am a Computer Science and Engineering student dedicated to developing practical, performance-driven solutions. My core interests are rooted in software development and the creation of tools that enhance productivity, including expense tracking systems and interactive web applications. I am deeply engaged in leveraging modern technologies, with a strong emphasis on clean, intuitive, and effective UI/UX design, while consistently honing my problem-solving skills through mathematics and programming. My goal is to design and deliver efficient, user-focused software that streamlines and optimizes everyday tasks.
           </p>
-
           {/* Skill badges */}
           <div className="mt-8 flex flex-wrap gap-2">
             {['Software Development', 'UI/UX Design', 'C Programming', 'Web Applications', 'Problem Solving', 'Data Structures', 'Algorithm Design', 'Memory Management'].map((skill) => (

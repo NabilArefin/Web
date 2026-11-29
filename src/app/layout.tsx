@@ -1,21 +1,13 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: "Nabil Arefin",
-  description: "Making some interesting projects in different languages.",
+  description:
+    "Portfolio of Nabil Arefin — Computer Science & Engineering student building practical, performance-driven software, from C algorithms to interactive web apps.",
   keywords: ["Nabil Arefin", "Portfolio", "Developer", "Projects"],
   authors: [{ name: "Nabil Arefin" }],
   icons: {
@@ -23,9 +15,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Nabil Arefin",
-    description: "Making some interesting projects in different languages.",
+    description:
+      "Computer Science & Engineering student building practical, performance-driven software — from algorithms in C to interactive web apps.",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
@@ -36,7 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white relative`}
+        className={`${GeistSans.variable} ${GeistMono.variable} antialiased bg-black text-white relative`}
       >
         {children}
         <Toaster />

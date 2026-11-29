@@ -119,7 +119,158 @@
   body {
     @apply bg-background text-foreground;
   }
-  .text-edge-outline {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+}
+
+/* ===== Portfolio: intro animations & shared utilities ===== */
+
+/* Title entrance — fades in while letter-spacing settles, no layout shift */
+@keyframes title {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.25em;
+    transform: translateY(10px);
+  }
+  40% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: -0.02em;
+    transform: translateY(0);
+  }
+}
+
+/* Fade-in with delay (stays hidden for the first 75% of the animation) */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Bars grow inward from the edges, then gently glow */
+@keyframes barIn {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Scroll cue pulse */
+@keyframes scrollCue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 0.35;
+  }
+}
+
+/* Card click ripple (used by <Ripple/>) */
+@keyframes rippleAnim {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-bar-left {
+  animation:
+    barIn 1.4s cubic-bezier(0.23, 1, 0.32, 1) forwards,
+    glow 3s ease-in-out 1.4s infinite;
+  transform-origin: left center;
+}
+
+.animate-bar-right {
+  animation:
+    barIn 1.4s cubic-bezier(0.23, 1, 0.32, 1) forwards,
+    glow 3s ease-in-out 1.4s infinite;
+  transform-origin: right center;
+}
+
+/* Outlined display type for the hero title */
+.text-edge-outline {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+}
+
+.font-display {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Subtle selection highlight */
+::selection {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Visible keyboard focus ring */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 3px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

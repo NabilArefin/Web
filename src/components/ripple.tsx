@@ -21,6 +21,12 @@ export default function Ripple({
     (e: React.MouseEvent<HTMLDivElement>) => {
       const container = containerRef.current
       if (!container) return
+      if (
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        return
+      }
 
       const rect = container.getBoundingClientRect()
       const x = e.clientX - rect.left

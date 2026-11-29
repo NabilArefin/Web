@@ -126,6 +126,17 @@ export default function Particles({
     }
     initCanvas()
 
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    function paintStatic() {
+      clearContext()
+      circles.current.forEach((circle) => {
+        drawCircle({ ...circle, alpha: circle.targetAlpha }, true)
+      })
+    }
+
     function animate() {
       clearContext()
       circles.current.forEach((circle: Circle, i: number) => {
@@ -182,9 +193,14 @@ export default function Particles({
       animationRef.current = window.requestAnimationFrame(animate)
     }
 
-    animationRef.current = window.requestAnimationFrame(animate)
+    if (prefersReducedMotion) {
+      paintStatic()
+    } else {
+      animationRef.current = window.requestAnimationFrame(animate)
+    }
 
     const handleMouseMove = (e: MouseEvent) => {
+      if (prefersReducedMotion) return
       if (canvasRef.current) {
         const rect = canvasRef.current.getBoundingClientRect()
         const { w, h } = canvasSize.current
@@ -200,6 +216,9 @@ export default function Particles({
 
     const handleResize = () => {
       initCanvas()
+      if (prefersReducedMotion) {
+        paintStatic()
+      }
     }
 
     window.addEventListener('resize', handleResize)

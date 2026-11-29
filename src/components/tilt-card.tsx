@@ -23,6 +23,12 @@ export default function TiltCard({
       const card = cardRef.current
       const glare = glareRef.current
       if (!card) return
+      if (
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        return
+      }
 
       const rect = card.getBoundingClientRect()
       const x = e.clientX - rect.left

@@ -245,6 +245,18 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keep anchor targets clear of the fixed frosted nav */
+  scroll-padding-top: 5rem;
+}
+
+/* ===== Apple-style scroll reveal (opacity only, composes with hover transforms) ===== */
+[data-reveal] {
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-reveal].reveal-visible {
+  opacity: 1;
 }
 
 /* Subtle selection highlight */
@@ -272,5 +284,8 @@ button:focus-visible,
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
   }
 }
